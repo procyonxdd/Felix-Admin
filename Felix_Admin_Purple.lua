@@ -347,10 +347,34 @@ Holder.Parent = ScaledHolder
 Holder.Active = true
 Holder.BackgroundColor3 = Color3.fromRGB(31, 21, 49)
 Holder.BorderSizePixel = 0
-Holder.Position = UDim2.new(1, -250, 1, -220)
+Holder.Position = UDim2.new(0.5, -125, 1, 40)
 Holder.Size = UDim2.new(0, 250, 0, 220)
 Holder.ZIndex = 10
 table.insert(shade2,Holder)
+
+-- Felix Admin animated violet outline
+local FelixOutline = Instance.new("UIStroke")
+FelixOutline.Name = "FelixAnimatedOutline"
+FelixOutline.Thickness = 2
+FelixOutline.Transparency = 0.08
+FelixOutline.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
+FelixOutline.Parent = Holder
+
+local FelixOutlineGradient = Instance.new("UIGradient")
+FelixOutlineGradient.Color = ColorSequence.new({
+	ColorSequenceKeypoint.new(0.00, Color3.fromRGB(105, 45, 190)),
+	ColorSequenceKeypoint.new(0.33, Color3.fromRGB(205, 130, 255)),
+	ColorSequenceKeypoint.new(0.66, Color3.fromRGB(125, 70, 235)),
+	ColorSequenceKeypoint.new(1.00, Color3.fromRGB(75, 35, 145))
+})
+FelixOutlineGradient.Parent = FelixOutline
+
+task.spawn(function()
+	while Holder.Parent do
+		FelixOutlineGradient.Rotation = (FelixOutlineGradient.Rotation + 2) % 360
+		task.wait(0.025)
+	end
+end)
 
 Title.Name = "Title"
 Title.Parent = Holder
@@ -358,9 +382,9 @@ Title.Active = true
 Title.BackgroundColor3 = Color3.fromRGB(20, 14, 32)
 Title.BorderSizePixel = 0
 Title.Size = UDim2.new(0, 250, 0, 20)
-Title.Font = Enum.Font.GothamBold
+Title.Font = Enum.Font.SourceSans
 Title.TextSize = 18
-Title.Text = "Felix Admin FE v" .. currentVersion
+Title.Text = "Felix Admin v" .. currentVersion
 
 do
 	local emoji = ({
@@ -413,13 +437,13 @@ Cmdbar.BackgroundTransparency = 1
 Cmdbar.BorderSizePixel = 0
 Cmdbar.Position = UDim2.new(0, 5, 0, 20)
 Cmdbar.Size = UDim2.new(0, 240, 0, 25)
-Cmdbar.Font = Enum.Font.SourceSans
+Cmdbar.Font = Enum.Font.GothamMedium
 Cmdbar.TextSize = 18
 Cmdbar.TextXAlignment = Enum.TextXAlignment.Left
 Cmdbar.TextColor3 = Color3.new(1, 1, 1)
 Cmdbar.Text = ""
 Cmdbar.ZIndex = 10
-Cmdbar.PlaceholderText = "Command Bar"
+Cmdbar.PlaceholderText = "Felix Admin  •  type a command..."
 
 CMDsF.Name = "CMDs"
 CMDsF.Parent = Holder
@@ -3237,20 +3261,20 @@ end
 
 function maximizeHolder()
 	if StayOpen == false then
-		Holder:TweenPosition(UDim2.new(1, Holder.Position.X.Offset, 1, -220), "InOut", "Quart", 0.2, true, nil)
+		Holder:TweenPosition(UDim2.new(0.5, -125, 0.5, -110), "Out", "Back", 0.28, true, nil)
 	end
 end
 
-minimizeNum = -20
+minimizeNum = 40
 function minimizeHolder()
 	if StayOpen == false then
-		Holder:TweenPosition(UDim2.new(1, Holder.Position.X.Offset, 1, minimizeNum), "InOut", "Quart", 0.5, true, nil)
+		Holder:TweenPosition(UDim2.new(0.5, -125, 1, minimizeNum), "In", "Quart", 0.22, true, nil)
 	end
 end
 
 function cmdbarHolder()
 	if StayOpen == false then
-		Holder:TweenPosition(UDim2.new(1, Holder.Position.X.Offset, 1, -45), "InOut", "Quart", 0.5, true, nil)
+		Holder:TweenPosition(UDim2.new(0.5, -125, 0.5, -22), "Out", "Quart", 0.25, true, nil)
 	end
 end
 
@@ -4254,7 +4278,7 @@ end)
 
 PrefixBox:GetPropertyChangedSignal("Text"):Connect(function()
 	prefix = PrefixBox.Text
-	Cmdbar.PlaceholderText = "Command Bar ("..prefix..")"
+	Cmdbar.PlaceholderText = "Felix Admin  •  "..prefix.." to focus"
 	updatesaves()
 end)
 
@@ -4493,7 +4517,7 @@ function autoComplete(str,curText)
 end
 
 CMDs = {}
-CMDs[#CMDs + 1] = {NAME = 'discord / support / help', DESC = 'Invite to the Felix Admin Discord server.'}
+CMDs[#CMDs + 1] = {NAME = 'discord / support / help', DESC = 'Felix Admin support information.'}
 CMDs[#CMDs + 1] = {NAME = 'guiscale [number]', DESC = 'Changes the size of the GUI. [number] accepts decimals and whole numbers. Min is 0.4 and Max is 2'}
 CMDs[#CMDs + 1] = {NAME = 'console', DESC = 'Opens the Roblox console'}
 CMDs[#CMDs + 1] = {NAME = 'oldconsole', DESC = 'Loads an old-themed Roblox console'}
@@ -5725,7 +5749,7 @@ Players.LocalPlayer.Chatted:Connect(function()
 	end
 end)
 
-Cmdbar.PlaceholderText = "Command Bar ("..prefix..")"
+Cmdbar.PlaceholderText = "Felix Admin  •  "..prefix.." to focus"
 Cmdbar:GetPropertyChangedSignal("Text"):Connect(function()
 	if Cmdbar:IsFocused() then
 		IndexContents(Cmdbar.Text,true,true)
